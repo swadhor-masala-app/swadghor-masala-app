@@ -1,0 +1,9 @@
+{
+  "name": "স্বাদঘর মসলা হাউজ",
+  "short_name": "স্বাদঘর",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#164b32",
+  "lang": "bn"
+}
