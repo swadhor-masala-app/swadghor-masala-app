@@ -1,0 +1,21 @@
+স্বাদঘর মসলা হাউজ — Firebase কেন্দ্রীয় ডাটাবেজ সেটআপ
+
+গুরুত্বপূর্ণ: এই ZIP-এ আপনার আগের ওয়েবসাইট, লোগো, ব্যানার, মূল PDF, ৬০টি বাজারদরের তালিকা এবং আলাদা মসলা ক্যালকুলেটর রাখা হয়েছে। কেন্দ্রীয় সিঙ্ক চালু করতে নিচের সেটআপ আবশ্যক।
+
+১) https://console.firebase.google.com এ গিয়ে Google account দিয়ে একটি Project তৈরি করুন।
+২) Project Overview → Add app → Web (</>) নির্বাচন করুন। App nickname দিন Swadghor Masala House। Firebase config কপি করুন।
+৩) ZIP-এর firebase-config.js খুলে PASTE_ দিয়ে শুরু হওয়া মানগুলো Firebase-এর আসল config দিয়ে বদলান। Service account/private key এখানে দেবেন না।
+৪) Build → Authentication → Get started → Email/Password চালু করুন। Users থেকে নিজের এবং ভাইয়ের জন্য আলাদা account তৈরি করুন।
+৫) Build → Firestore Database → Create database করুন। Production mode নির্বাচন করুন। Rules ট্যাবে firestore.rules ফাইলের নিয়মগুলো পেস্ট করে Publish করুন।
+৬) Authentication → Users থেকে আপনার account-এর UID কপি করুন। Firestore Data-তে admins নামে collection বানিয়ে document ID হিসেবে ওই UID দিন; field active = true (boolean) যোগ করুন। ভাইয়ের account-কেও admins collection-এ UID document দিয়ে active=true করতে হবে।
+৭) এই ZIP-এর সব ফাইল Netlify-তে deploy করুন। Netlify publish root-এ index.html, admin.html, calculator.html, firebase-config.js, firestore.rules, price-list.json, products.json, manifest.webmanifest, sw.js, assets/, documents/ থাকবে।
+৮) https://আপনার-সাইট/admin খুলে অনুমোদিত ইমেইল/পাসওয়ার্ড দিয়ে লগইন করুন।
+
+ডাটাবেজের collection: prices, sales, stock, expenses, customers, admins।
+
+সতর্কতা ও সীমাবদ্ধতা:
+- Firebase config web app-এর জন্য প্রকাশ্য identifier; কিন্তু Firestore Security Rules অবশ্যই ঠিকমতো Publish করতে হবে। Admin UID ভুল হলে অ্যাডমিন প্রবেশ বন্ধ থাকবে।
+- প্রথম প্রকাশের আগে Firebase project, config ও admin UID সেটআপ না করলে কেন্দ্রীয় sync চালু হবে না। সেটআপের আগে ওয়েবসাইট bundled JSON-এ থাকা আগের ৬০টি দাম দেখাবে।
+- বিক্রি ফর্মে আপাতত মোট বিক্রি ও জমা নেওয়া টাকা রাখা হয়; পণ্যভিত্তিক ক্রয়মূল্য/COGS ছাড়া নিট ব্যবসায়িক লাভ নির্ভুলভাবে নির্ণয় হয় না। লাভ-লোকসান পাতায় তাই বিক্রি-খরচের প্রাথমিক হিসাব দেখানো হয়।
+- পুরোনো admin password-ভিত্তিক login সরানো হয়েছে; আগের password আর ব্যবহার করবেন না। Firebase Authentication ব্যবহার করুন।
+- Firebase-এর free quota ও billing limit অতিক্রম করলে খরচ হতে পারে; ব্যবহারের আগে Firebase pricing/usage দেখে নিন।
